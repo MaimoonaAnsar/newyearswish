@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#702b3b">
+<title>A Little New Year Surprise ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#702b3b;--wine-dark:#481b29;--cream:#f5eddf;--paper:#fffaf0;--ink:#44332d;--gold:#bd9561}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#e8dfd1;color:var(--ink);font-family:"DM Sans",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 18px}
+#creator{background:radial-gradient(ellipse at top left,#8c5962,transparent 50%),linear-gradient(140deg,#241e29,#49313a)}
+.creator-card{width:min(680px,100%);padding:38px;border:1px solid #ffffff29;border-radius:20px;background:#f8f1e7;box-shadow:0 25px 70px #17111c55}
+.eyebrow{color:var(--wine);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.creator-card h1{margin:12px 0 8px;font-family:"Playfair Display",serif;font-size:clamp(30px,6vw,43px);font-weight:400}
+.subtitle{color:#86766d;font-size:14px;line-height:1.7}
+.field{margin-top:23px}.field label{display:block;margin-bottom:8px;color:#57423c;font-size:12px;font-weight:700;letter-spacing:.5px}
+.field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid #ded0c1;border-radius:8px;outline:none;background:#fffdf8;color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--wine)}
+.field small{display:block;margin-top:6px;color:#99877c;font-size:11px}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.photo-slot{position:relative;aspect-ratio:1;overflow:hidden;border:1px dashed #c8b5a5;border-radius:9px;background:#f0e6d9}
+.photo-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.photo-slot img{width:100%;height:100%;object-fit:cover}
+.photo-slot span{position:absolute;inset:0;display:grid;place-items:center;color:#9b8171;font-size:25px;pointer-events:none}
+.primary-btn{width:100%;margin-top:28px;padding:15px 20px;border:0;border-radius:8px;background:var(--wine);color:white;font-weight:700;transition:.2s}
+.primary-btn:hover{background:var(--wine-dark);transform:translateY(-2px)}.primary-btn:disabled{opacity:.65;cursor:wait;transform:none}
+.secondary-btn{padding:12px 20px;border:1px solid #b99a85;border-radius:7px;background:transparent;color:var(--wine)}
+#shareStatus{min-height:20px;margin-bottom:0}
+#envelopeScreen{overflow:hidden;flex-direction:column;gap:25px;background:radial-gradient(ellipse at 50% 30%,#f7ead8,transparent 65%),linear-gradient(145deg,#d6c5b2,#eee2d1)}
+.scene-caption{text-align:center;color:#806a5c}.scene-caption p{margin:0 0 7px;font-family:"Playfair Display",serif;font-size:23px;font-style:italic}
+.scene-caption small{font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.envelope-stage{position:relative;width:min(560px,90vw);height:min(365px,58vw);min-height:240px;perspective:1200px}
+.envelope{position:absolute;inset:0;filter:drop-shadow(0 24px 20px #5d42332b)}
+.env-back{position:absolute;inset:0;border-radius:7px;background:repeating-linear-gradient(95deg,#fff5e4 0px,#f9edda 2px,#fff6e8 4px),#f8eddc;box-shadow:inset 0 0 20px #a9865b22}
+.env-letter{position:absolute;z-index:2;left:8%;top:4%;width:84%;height:90%;padding:25px;background:repeating-linear-gradient(0deg,transparent 0px,transparent 31px,#c8b8a32b 32px),#fffaf0;box-shadow:0 3px 12px #55402d30;transform:translateY(0);transition:transform 1.3s cubic-bezier(.2,.75,.2,1)}
+.env-letter .letter-preview{font-family:"Caveat",cursive;font-size:clamp(20px,4vw,30px);color:var(--wine)}
+.env-left,.env-right,.env-bottom{position:absolute;inset:0;z-index:4}
+.env-left{background:linear-gradient(115deg,#fff4e1,#ead7bd);clip-path:polygon(0 0,54% 50%,0 100%);filter:drop-shadow(2px 0 2px #a9896920)}
+.env-right{background:linear-gradient(245deg,#fff4e1,#e8d3b8);clip-path:polygon(100% 0,46% 50%,100% 100%)}
+.env-bottom{background:linear-gradient(0deg,#e8d4b8,#fff0da);clip-path:polygon(0 100%,50% 42%,100% 100%)}
+.env-flap{position:absolute;z-index:6;top:0;left:0;width:100%;height:60%;background:linear-gradient(160deg,#fff7e9,#e6d0b2);clip-path:polygon(0 0,100% 0,50% 88%);transform-origin:top center;transition:transform 1s ease,opacity .5s ease;filter:drop-shadow(0 5px 4px #6d4d3424)}
+.envelope:after{content:"";position:absolute;inset:0;z-index:7;border:1px solid #bda38466;border-radius:7px;pointer-events:none}
+.wax-seal{position:absolute;z-index:8;left:50%;top:47%;width:clamp(58px,12vw,78px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:4px solid #853b4a;background:radial-gradient(circle at 32% 25%,#b96c75,#7b2638 65%,#4f1727);color:#e8bd9c;font-family:"Playfair Display",serif;font-size:28px;box-shadow:0 5px 9px #391a2045,inset 0 2px 4px #e9a3a355;transform:translate(-50%,-50%);transition:opacity .4s,transform .5s}
+.opening .env-flap{transform:rotateX(180deg);z-index:1}.opening .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(1.5)}
+.opening .env-letter{transform:translateY(-95%);transition-delay:.35s}
+.open-envelope-btn{padding:14px 27px;border:1px solid #a88770;border-radius:30px;background:#fff9efb8;color:var(--wine);font-size:12px;font-weight:700;letter-spacing:1px;box-shadow:0 5px 15px #74543a18}
+#letterScreen{background:radial-gradient(ellipse at top,#f5e8d7,transparent 65%),#dfd0bd;flex-direction:column}
+.letter-paper{position:relative;width:min(690px,94vw);min-height:650px;padding:clamp(28px,7vw,65px);background:repeating-linear-gradient(0deg,transparent 0px,transparent 35px,#c9b9a42b 36px),linear-gradient(110deg,#fffaf0,#f8efdf);box-shadow:0 20px 60px #4c39272c;transform:rotate(-.5deg);animation:paperAppear 1s ease both}
+@keyframes paperAppear{from{opacity:0;transform:translateY(35px) rotate(-2deg)}to{opacity:1;transform:translateY(0) rotate(-.5deg)}}
+.letter-paper:before{content:"";position:absolute;inset:13px;border:1px solid #c6ae9360;pointer-events:none}
+.letter-date{text-align:right;color:#a18a73;font-family:"Caveat",cursive;font-size:19px}
+.letter-paper h2{margin:28px 0 15px;color:var(--wine);font-family:"Caveat",cursive;font-size:clamp(35px,7vw,49px);font-weight:600}
+.letter-body{white-space:pre-wrap;color:#59443b;font-family:"Caveat",cursive;font-size:clamp(22px,4.5vw,29px);line-height:1.45}
+.letter-sign{margin-top:35px;color:var(--wine);font-family:"Caveat",cursive;font-size:29px;text-align:right}
+.letter-actions{display:flex;justify-content:center;margin-top:28px}.letter-actions button{padding:14px 24px;border:0;border-radius:7px;background:var(--wine);color:white;font-weight:700}
+#postcardScreen{flex-direction:column;gap:25px;background:radial-gradient(ellipse at 50% 20%,#f8ecdc,transparent 70%),#ded0bd}
+.postcard{position:relative;width:min(760px,94vw);padding:22px;background:#f8f0e3;box-shadow:0 20px 55px #4e3a292b;transform:rotate(.4deg)}
+.postcard-inner{position:relative;min-height:500px;overflow:hidden;padding:28px;border:1px solid #cbb89d;background:radial-gradient(circle at 20% 20%,#fff9ee,transparent 40%),#f3e8d6}
+.postcard-top{display:flex;justify-content:space-between;align-items:center;color:#8c6b54;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.postcard h1{margin:30px 0 10px;color:var(--wine);font-family:"Playfair Display",serif;font-size:clamp(40px,8vw,72px);font-weight:400;text-align:center}
+.postcard-subtitle{color:#8a705c;font-family:"Caveat",cursive;font-size:26px;text-align:center}
+.photo-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;width:min(480px,100%);margin:30px auto 20px}
+.photo-frame{min-height:140px;padding:8px 8px 25px;background:#fffdf7;box-shadow:0 4px 12px #4e38251c;transform:rotate(-2deg)}
+.photo-frame:nth-child(even){transform:rotate(2deg)}.photo-frame img{display:block;width:100%;height:150px;object-fit:cover;filter:var(--photo-filter,none)}
+.photo-frame.empty{display:grid;place-items:center;background:#eadcc9;color:#9c8069;font-family:"Caveat",cursive;font-size:23px}
+.postcard-note{max-width:500px;margin:25px auto 0;color:#765a4c;font-family:"Caveat",cursive;font-size:24px;text-align:center}
+.postcard-footer{margin-top:28px;color:#997c63;font-family:"Caveat",cursive;font-size:20px;text-align:center}
+.postcard-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.postcard-actions button{padding:13px 20px;border:0;border-radius:7px;background:var(--wine);color:white;font-weight:700}
+.postcard-actions .light{border:1px solid #a98b73;background:transparent;color:var(--wine)}
+@media(max-width:520px){.creator-card{padding:25px 20px}.letter-paper{min-height:570px}.postcard-inner{padding:17px}.photo-frame img{height:110px}.postcard{padding:12px}}
+@media print{body{background:white}.postcard-actions{display:none!important}#postcardScreen{padding:0;background:white}.postcard{width:100%;box-shadow:none;transform:none}}
+</style>
+</head>
+<body>
+<main id="creator" class="screen">
+  <section class="creator-card">
+    <div class="eyebrow">A little something for someone special</div>
+    <h1>Create a New Year surprise.</h1>
+    <p class="subtitle">Put together a little letter and a collection of memories to make someone's New Year feel special.</p>
+    <div class="field"><label for="to">WHO IS THIS FOR?</label><input id="to" placeholder="Their name..." maxlength="60"></div>
+    <div class="field"><label>ADD YOUR MEMORIES</label>
+      <div class="photo-grid" id="photoGrid">
+        <div class="photo-slot"><span>+</span><input type="file" accept="image/*" aria-label="Add memory photo 1"></div>
+        <div class="photo-slot"><span>+</span><input type="file" accept="image/*" aria-label="Add memory photo 2"></div>
+        <div class="photo-slot"><span>+</span><input type="file" accept="image/*" aria-label="Add memory photo 3"></div>
+        <div class="photo-slot"><span>+</span><input type="file" accept="image/*" aria-label="Add memory photo 4"></div>
+      </div>
+      <small>Up to four photos. Images are automatically resized and compressed for sharing.</small>
+    </div>
+    <div class="field"><label for="were">WHAT WERE THEY TO YOU?</label><input id="were" placeholder="My favourite person, my best friend..." maxlength="100"></div>
+    <div class="field"><label for="note">YOUR PERSONAL MESSAGE</label><textarea id="note" placeholder="Write something from your heart..." maxlength="1400"></textarea><small>Keep your message under 1,400 characters so the shared link stays manageable.</small></div>
+    <div class="field"><label for="from">FROM</label><input id="from" placeholder="Your name..." maxlength="60"></div>
+    <div class="field"><label for="colour">POSTCARD COLOUR</label><select id="colour"><option value="wine">Burgundy</option><option value="olive">Olive</option><option value="navy">Midnight blue</option></select></div>
+    <div class="field"><label for="photoStyle">PHOTO STYLE</label><select id="photoStyle"><option value="colour">Colour</option><option value="bw">Black and white</option></select></div>
+    <button class="primary-btn" id="createBtn">CREATE THE SURPRISE ♡</button>
+    <p id="shareStatus" class="subtitle" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<section id="envelopeScreen" class="screen" hidden>
+  <div class="scene-caption"><p>A little letter, just for you...</p><small>Something special is waiting inside</small></div>
+  <div class="envelope-stage" id="envelopeStage"><div class="envelope">
+    <div class="env-back"></div><div class="env-letter"><div class="letter-preview">A letter for you ♡</div></div>
+    <div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-flap"></div><div class="wax-seal">♥</div>
+  </div></div>
+  <button class="open-envelope-btn" id="openEnvelopeBtn">OPEN YOUR LETTER ♡</button>
+</section>
+
+<section id="letterScreen" class="screen" hidden>
+  <article class="letter-paper"><div class="letter-date" id="letterDate">31st December, 2026</div><h2 id="letterGreeting">Dear you,</h2><div class="letter-body" id="letterBody"></div><div class="letter-sign" id="letterSignature"></div></article>
+  <div class="letter-actions"><button id="showPostcardBtn">A LITTLE MORE FOR YOU →</button></div>
+</section>
+
+<section id="postcardScreen" class="screen" hidden>
+  <article class="postcard" id="postcard"><div class="postcard-inner">
+    <div class="postcard-top"><span>A collection of memories</span><span id="postcardDate">31.12.2026</span></div>
+    <h1 id="postcardTitle">Hello, 2027.</h1><div class="postcard-subtitle" id="postcardSubtitle">A new chapter, with you in it.</div>
+    <div class="photo-layout" id="finalPhotos"></div><div class="postcard-note" id="postcardNote"></div><div class="postcard-footer" id="postcardFrom"></div>
+  </div></article>
+  <div class="postcard-actions"><button id="downloadBtn">SAVE POSTCARD ↓</button><button class="light" id="shareBtn">COPY SURPRISE LINK</button><button class="light" id="backBtn">CREATE ANOTHER</button></div>
+</section>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let photos = [null, null, null, null];
+let surprise = null;
+const palettes = {
+  wine:{main:"#702b3b",dark:"#481b29"},
+  olive:{main:"#65704b",dark:"#414a30"},
+  navy:{main:"#344c68",dark:"#202e43"}
+};
+const MAX_SHARE_BYTES = 850 * 1024;
+
+function setStatus(message, isError=false) {
+  $("shareStatus").textContent = message;
+  $("shareStatus").style.color = isError ? "#a33b3b" : "#86766d";
+}
+function showScreen(id) {
+  ["creator","envelopeScreen","letterScreen","postcardScreen"].forEach(screen => {
+    $(screen).hidden = screen !== id;
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function fileToCompressedDataURL(file) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("The selected image could not be read."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("That image could not be opened. Try another photo."));
+      img.onload = () => {
+        const maxSide = 900;
+        const scale = Math.min(1,maxSide / Math.max(img.width,img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1,Math.round(img.width*scale));
+        canvas.height = Math.max(1,Math.round(img.height*scale));
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        // JPEG compression dramatically reduces the size of photos in share links.
+        resolve(canvas.toDataURL("image/jpeg",0.66));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+document.querySelectorAll(".photo-slot input").forEach((input,index) => {
+  input.addEventListener("change",async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      alert("Please choose an image file.");
+      input.value = "";
+      return;
+    }
+    if (file.size > 15*1024*1024) {
+      alert("Please choose a photo smaller than 15 MB.");
+      input.value = "";
+      return;
+    }
+    const slot = input.parentElement;
+    slot.querySelector("span").textContent = "…";
+    try {
+      const compressed = await fileToCompressedDataURL(file);
+      photos[index] = compressed;
+      let img = slot.querySelector("img");
+      if (!img) {
+        img = document.createElement("img");
+        slot.appendChild(img);
+      }
+      img.src = compressed;
+      slot.querySelector("span").style.display = "none";
+      setStatus("Photo added and optimised for sharing ♡");
+    } catch(error) {
+      alert(error.message || "Could not process that photo.");
+      input.value = "";
+      slot.querySelector("span").textContent = "+";
+    }
+  });
+});
+function getFormData() {
+  return {
+    to:$("to").value.trim() || "Someone special",
+    were:$("were").value.trim(),
+    note:$("note").value.trim(),
+    from:$("from").value.trim() || "Someone who cares",
+    colour:$("colour").value,
+    photoStyle:$("photoStyle").value,
+    photos:photos.filter(Boolean)
+  };
+}
+function applyPalette(data) {
+  const palette = palettes[data.colour] || palettes.wine;
+  document.documentElement.style.setProperty("--wine",palette.main);
+  document.documentElement.style.setProperty("--wine-dark",palette.dark);
+}
+function updateLetterAndPostcard(data) {
+  $("letterGreeting").textContent = `Dear ${data.to},`;
+  const relationship = data.were ? `You have been ${data.were} to me, and that means more than words can explain.\n\n` : "";
+  const message = data.note || "As this year comes to an end, I just wanted to remind you how much you mean to me. Thank you for being part of my story. I hope the coming year brings you happiness, peace, and everything your heart wishes for.";
+  $("letterBody").textContent = `Before this year ends, I wanted to leave you with a little something.\n\n${relationship}${message}\n\nHere's to new memories, little moments, and another year of life. I hope 2027 is kind to you.`;
+  $("letterSignature").textContent = `With love,\n${data.from}`;
+  $("postcardTitle").textContent = "Hello, 2027.";
+  $("postcardSubtitle").textContent = `To ${data.to}, with love.`;
+  $("postcardNote").textContent = data.were ? `To my ${data.were} — here's to another year of memories.` : "A little reminder that you are appreciated.";
+  $("postcardFrom").textContent = `Made with love, ${data.from} ♡`;
+  renderPhotos(data);
+}
+function createSurprise(data) {
+  surprise = data;
+  applyPalette(data);
+  updateLetterAndPostcard(data);
+  showScreen("envelopeScreen");
+  $("envelopeStage").classList.remove("opening");
+  $("openEnvelopeBtn").disabled = false;
+  $("openEnvelopeBtn").textContent = "OPEN YOUR LETTER ♡";
+}
+function renderPhotos(data) {
+  const container = $("finalPhotos");
+  container.replaceChildren();
+  if (!data.photos.length) {
+    const empty = document.createElement("div");
+    empty.className = "photo-frame empty";
+    empty.style.gridColumn = "1 / -1";
+    empty.textContent = "Our memories ♡";
+    container.appendChild(empty);
+    return;
+  }
+  const filter = data.photoStyle === "bw" ? "grayscale(100%)" : "none";
+  data.photos.forEach((src,index) => {
+    const frame = document.createElement("div");
+    frame.className = "photo-frame";
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = `Memory ${index+1}`;
+    img.style.filter = filter;
+    frame.appendChild(img);
+    container.appendChild(frame);
+  });
+}
+$("createBtn").addEventListener("click",() => {
+  createSurprise(getFormData());
+  setStatus("");
+});
+$("openEnvelopeBtn").addEventListener("click",() => {
+  if (!surprise) return;
+  $("openEnvelopeBtn").disabled = true;
+  $("openEnvelopeBtn").textContent = "OPENING...";
+  $("envelopeStage").classList.add("opening");
+  setTimeout(() => showScreen("letterScreen"),1600);
+});
+$("showPostcardBtn").addEventListener("click",() => showScreen("postcardScreen"));
+$("backBtn").addEventListener("click",() => {
+  surprise = null;
+  photos = [null,null,null,null];
+  document.querySelectorAll(".photo-slot").forEach(slot => {
+    const img = slot.querySelector("img");
+    if (img) img.remove();
+    const span = slot.querySelector("span");
+    span.style.display = "grid";
+    span.textContent = "+";
+    slot.querySelector("input").value = "";
+  });
+  $("shareBtn").textContent = "COPY SURPRISE LINK";
+  setStatus("");
+  showScreen("creator");
+});
+
+// The payload is stored in the URL fragment. Fragments are not sent to GitHub Pages,
+// so the site stays static and no database or server is required.
+function encodeBase64Url(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  for (let i=0;i<bytes.length;i+=0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i,i+0x8000));
+  }
+  return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeBase64Url(encoded) {
+  let base64 = encoded.replace(/-/g,"+").replace(/_/g,"/");
+  while (base64.length % 4) base64 += "=";
+  const binary = atob(base64);
+  const bytes = Uint8Array.from(binary,char => char.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function createShareLink() {
+  if (!surprise) return null;
+  try {
+    const encoded = encodeBase64Url(JSON.stringify(surprise));
+    const bytes = new Blob([JSON.stringify(surprise)]).size;
+    if (bytes > MAX_SHARE_BYTES) {
+      alert("This surprise is still too large to share reliably. Try using fewer photos or smaller original images.");
+      return null;
+    }
+    return `${location.origin}${location.pathname}#t=${encoded}`;
+  } catch(error) {
+    alert("Could not create the link. Try using fewer photos.");
+    return null;
+  }
+}
+$("shareBtn").addEventListener("click",async() => {
+  const link = createShareLink();
+  if (!link) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(link);
+    } else {
+      const temp = document.createElement("textarea");
+      temp.value = link;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      const copied = document.execCommand("copy");
+      temp.remove();
+      if (!copied) throw new Error("Clipboard unavailable");
+    }
+    $("shareBtn").textContent = "LINK COPIED ✓";
+    setStatus("Your surprise link is copied. Send it to your person ♡");
+  } catch(error) {
+    window.prompt("Copy your surprise link:",link);
+  }
+});
+$("downloadBtn").addEventListener("click",async() => {
+  if (!surprise) return;
+  try {
+    const canvas = await drawPostcardCanvas(surprise);
+    const link = document.createElement("a");
+    link.download = "new-year-postcard.png";
+    link.href = canvas.toDataURL("image/png");
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } catch(error) {
+    console.error(error);
+    window.print();
+  }
+});
+function loadImage(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines=3) {
+  const words = text.split(/\s+/);
+  let line = "";
+  let lines = 0;
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line,x,y);
+      line = word;
+      y += lineHeight;
+      lines++;
+      if (lines >= maxLines-1) break;
+    } else line = test;
+  }
+  if (line && lines < maxLines) ctx.fillText(line,x,y);
+}
+async function drawPostcardCanvas(data) {
+  const width = 1200, height = 1000;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = width; canvas.height = height;
+  ctx.fillStyle = "#f8f0e3"; ctx.fillRect(0,0,width,height);
+  ctx.fillStyle = "#f3e8d6"; ctx.fillRect(35,35,width-70,height-70);
+  ctx.strokeStyle = "#cbb89d"; ctx.lineWidth = 2; ctx.strokeRect(55,55,width-110,height-110);
+  ctx.fillStyle = "#8c6b54"; ctx.font = "18px Arial"; ctx.textAlign = "left";
+  ctx.fillText("A COLLECTION OF MEMORIES",90,110);
+  ctx.textAlign = "right"; ctx.fillText("31.12.2026",width-90,110);
+  ctx.textAlign = "center"; ctx.fillStyle = palettes[data.colour].main;
+  ctx.font = "64px Georgia"; ctx.fillText("Hello, 2027.",width/2,215);
+  ctx.fillStyle = "#8a705c"; ctx.font = "32px Georgia";
+  ctx.fillText(`To ${data.to}, with love.`,width/2,270);
+  const images = (await Promise.all(data.photos.map(loadImage))).filter(Boolean);
+  const startY = 320, gap = 24, framePad = 10, photoH = 205;
+  if (images.length) {
+    const cols = images.length === 1 ? 1 : 2;
+    const rows = Math.ceil(images.length/cols);
+    const frameW = cols === 1 ? 470 : 390;
+    const totalW = cols*frameW+(cols-1)*gap;
+    const startX = (width-totalW)/2;
+    images.forEach((img,index) => {
+      const col = index%cols, row = Math.floor(index/cols);
+      const x = startX+col*(frameW+gap), y = startY+row*(photoH+45);
+      ctx.save(); ctx.translate(x+frameW/2,y+photoH/2); ctx.rotate(index%2 ? .025 : -.025);
+      ctx.fillStyle = "#fffdf7"; ctx.fillRect(-frameW/2- framePad,-photoH/2-framePad,frameW+framePad*2,photoH+framePad*2+18);
+      ctx.save();
+      if (data.photoStyle === "bw") ctx.filter = "grayscale(100%)";
+      const ratio = Math.max(frameW/img.width,photoH/img.height);
+      const sw = frameW/ratio, sh = photoH/ratio;
+      ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,-frameW/2,-photoH/2,frameW,photoH);
+      ctx.restore(); ctx.restore();
+    });
+  } else {
+    ctx.fillStyle = "#eadcc9"; ctx.fillRect(390,360,420,180);
+    ctx.fillStyle = "#9c8069"; ctx.font = "38px Georgia"; ctx.fillText("Our memories ♡",600,465);
+  }
+  const noteY = images.length > 2 ? 855 : 700;
+  ctx.fillStyle = "#765a4c"; ctx.font = "30px Georgia"; ctx.textAlign = "center";
+  const note = data.were ? `To my ${data.were} — here's to another year of memories.` : "A little reminder that you are appreciated.";
+  drawWrappedText(ctx,note,width/2,noteY,930,40,2);
+  ctx.fillStyle = palettes[data.colour].main; ctx.font = "27px Georgia";
+  ctx.fillText(`Made with love, ${data.from} ♥`,width/2,940);
+  return canvas;
+}
+function loadSharedSurprise() {
+  if (!location.hash.startsWith("#t=")) return;
+  try {
+    const data = JSON.parse(decodeBase64Url(location.hash.slice(3)));
+    if (!data || typeof data !== "object" || !Array.isArray(data.photos)) throw new Error("Invalid surprise data");
+    data.photos = data.photos.filter(photo => typeof photo === "string" && /^data:image\/(jpeg|png|webp);base64,/i.test(photo)).slice(0,4);
+    data.to = String(data.to || "Someone special").slice(0,60);
+    data.were = String(data.were || "").slice(0,100);
+    data.note = String(data.note || "").slice(0,1400);
+    data.from = String(data.from || "Someone who cares").slice(0,60);
+    data.colour = palettes[data.colour] ? data.colour : "wine";
+    data.photoStyle = data.photoStyle === "bw" ? "bw" : "colour";
+    surprise = data;
+    applyPalette(data);
+    updateLetterAndPostcard(data);
+    showScreen("envelopeScreen");
+  } catch(error) {
+    console.error("Unable to open shared surprise:",error);
+    showScreen("creator");
+    setStatus("This surprise link appears to be invalid or incomplete. Ask the sender to create a new link.",true);
+  }
+}
+loadSharedSurprise();
+</script>
+</body>
+</html>
